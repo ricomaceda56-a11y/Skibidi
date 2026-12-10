@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SKIBIDI... DID YOU MISS ME? 💗</title>
+
+  <!-- Google Fonts: Fredoka (playful rounded), Nunito (clean rounded), Caveat (handwritten) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --pink-soft: #ffd6e8;
+      --pink-vibrant: #ff6fa5;
+      --pink-deep: #e83e8c;
+      --blue-soft: #d6efff;
+      --blue-accent: #7cc6fe;
+      --lavender-soft: #e8d6ff;
+      --lavender-deep: #9d75cb;
+      --mint-vibrant: #2ed573;
+      --mint-dark: #1eae58;
+      --rose-vibrant: #ff4757;
+      --rose-dark: #d63031;
+      --white-glass: rgba(255, 255, 255, 0.72);
+      --white-border: rgba(255, 255, 255, 0.92);
+      --text-main: #4a3556;
+      --text-muted: #785d87;
+
+      --font-display: 'Fredoka', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --font-hand: 'Caveat', cursive;
+
+      --shadow-card: 0 20px 50px rgba(157, 117, 203, 0.22), 0 4px 15px rgba(255, 111, 165, 0.15);
+      --shadow-glow: 0 0 35px rgba(255, 182, 217, 0.65);
+    }
+
+    /* ==========================================================================
+       RESET & BASE LAYOUT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background: linear-gradient(135deg, var(--pink-soft) 0%, var(--lavender-soft) 35%, var(--blue-soft) 70%, #fff0f7 100%);
+      background-size: 300% 300%;
+      animation: gradientShift 14s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ==========================================================================
+       AMBIENT FLOATING HEARTS, STARS & CELEBRATION CANVAS
+       ========================================================================== */
+    #ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floating-item {
+      position: absolute;
+      bottom: -50px;
+      user-select: none;
+      opacity: 0;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 4px 8px rgba(255, 111, 165, 0.25));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.78;
+      }
+      85% {
+        opacity: 0.78;
+      }
+      100% {
+        transform: translateY(-112vh) rotate(360deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .twinkle-star {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: radial-gradient(circle, #ffffff 20%, rgba(255, 255, 255, 0) 75%);
+      border-radius: 50%;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.5); opacity: 0.25; }
+      50% { transform: scale(1.4); opacity: 0.95; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* ==========================================================================
+       TOP CONTROLS (BGM PILL BUTTON)
+       ========================================================================== */
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 60;
+      display: flex;
+      gap: 10px;
+    }
+
+    .bgm-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--white-border);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-main);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(157, 117, 203, 0.18);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bgm-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      background: #ffffff;
+      box-shadow: 0 10px 24px rgba(255, 111, 165, 0.28);
+    }
+
+    .bgm-btn:active {
+      transform: scale(0.96);
+    }
+
+    .bgm-btn.playing {
+      background: linear-gradient(135deg, #ffeff6, #f2e8ff);
+      border-color: var(--pink-vibrant);
+      color: var(--pink-deep);
+    }
+
+    .music-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .music-bars span {
+      display: block;
+      width: 3px;
+      height: 5px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .bgm-btn.playing .music-bars span:nth-child(1) { animation: barBounce 0.6s ease-in-out infinite alternate; }
+    .bgm-btn.playing .music-bars span:nth-child(2) { animation: barBounce 0.6s ease-in-out 0.2s infinite alternate; }
+    .bgm-btn.playing .music-bars span:nth-child(3) { animation: barBounce 0.6s ease-in-out 0.4s infinite alternate; }
+
+    @keyframes barBounce {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    /* ==========================================================================
+       MAIN GLASSMORPHISM CARD
+       ========================================================================== */
+    .app-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 540px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .glass-card {
+      width: 100%;
+      background: var(--white-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2.5px solid var(--white-border);
+      border-radius: 34px;
+      padding: clamp(24px, 5vw, 40px) clamp(18px, 4.5vw, 34px);
+      box-shadow: var(--shadow-card), var(--shadow-glow);
+      text-align: center;
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+    }
+
+    /* Card Shake Animation when NO is clicked */
+    .glass-card.shake {
+      animation: cardShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes cardShake {
+      10%, 90% { transform: translate3d(-4px, 0, 0) rotate(-0.8deg); }
+      20%, 80% { transform: translate3d(6px, 0, 0) rotate(0.8deg); }
+      30%, 50%, 70% { transform: translate3d(-8px, 0, 0) rotate(-1.2deg); }
+      40%, 60% { transform: translate3d(8px, 0, 0) rotate(1.2deg); }
+    }
+
+    /* Cute Top Pill Badge */
+    .skibidi-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 214, 232, 0.85), rgba(232, 214, 255, 0.85));
+      border: 1.5px solid #ffffff;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--pink-deep);
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(255, 111, 165, 0.15);
+    }
+
+    /* Main Headline */
+    .main-question {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 5.8vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-main);
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .main-question span.highlight {
+      background: linear-gradient(135deg, var(--pink-deep), var(--lavender-deep));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       SPEECH BUBBLE / DYNAMIC NO MESSAGE
+       ========================================================================== */
+    .speech-bubble-wrap {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0 8px;
+    }
+
+    .speech-bubble {
+      display: inline-block;
+      background: #ffffff;
+      border: 2px solid var(--pink-soft);
+      border-radius: 20px;
+      padding: 8px 18px;
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 3.6vw, 1.12rem);
+      font-weight: 600;
+      color: var(--pink-deep);
+      box-shadow: 0 6px 18px rgba(255, 111, 165, 0.18);
+      position: relative;
+      transform-origin: bottom center;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 8px 8px 0;
+      border-style: solid;
+      border-color: #ffffff transparent transparent;
+    }
+
+    .speech-bubble.pop {
+      animation: bubblePop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes bubblePop {
+      0% { transform: scale(0.75) translateY(6px); opacity: 0.4; }
+      60% { transform: scale(1.08) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       ANIMATED SKIBIDI CAT CHARACTER (SVG + CSS)
+       ========================================================================== */
+    .character-stage {
+      position: relative;
+      width: clamp(175px, 46vw, 225px);
+      height: clamp(175px, 46vw, 225px);
+      margin: 4px auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .character-glow {
+      position: absolute;
+      width: 82%;
+      height: 82%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 214, 232, 0.9) 0%, rgba(214, 239, 255, 0.45) 60%, rgba(255, 255, 255, 0) 75%);
+      animation: pulseGlow 3.2s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .skibidi-svg {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 2;
+      overflow: visible;
+      animation: gentleBounce 2.6s ease-in-out infinite;
+      filter: drop-shadow(0 10px 16px rgba(157, 117, 203, 0.22));
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(1.5deg); }
+    }
+
+    /* Cat Head Bobbing inside the Pastel Throne */
+    .cat-head-group {
+      transform-origin: 110px 115px;
+      animation: headBob 2.6s ease-in-out infinite;
+    }
+
+    @keyframes headBob {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
+    }
+
+    /* Ear Wiggles */
+    .ear-left {
+      transform-origin: 72px 62px;
+      animation: earWiggleLeft 3.5s ease-in-out infinite;
+    }
+
+    .ear-right {
+      transform-origin: 148px 62px;
+      animation: earWiggleRight 3.5s ease-in-out infinite;
+    }
+
+    @keyframes earWiggleLeft {
+      0%, 80%, 100% { transform: rotate(0deg); }
+      86% { transform: rotate(-11deg); }
+      92% { transform: rotate(5deg); }
+    }
+
+    @keyframes earWiggleRight {
+      0%, 82%, 100% { transform: rotate(0deg); }
+      88% { transform: rotate(11deg); }
+      94% { transform: rotate(-5deg); }
+    }
+
+    /* Facial Expressions Visibility States */
+    .expr { display: none; }
+    .skibidi-svg[data-mood="smug"] .expr-smug { display: block; }
+    .skibidi-svg[data-mood="shocked"] .expr-shocked { display: block; }
+    .skibidi-svg[data-mood="pleading"] .expr-pleading { display: block; }
+    .skibidi-svg[data-mood="celebrate"] .expr-celebrate { display: block; }
+
+    .skibidi-svg[data-mood="celebrate"] {
+      animation: happyDance 0.65s ease-in-out infinite alternate;
+    }
+
+    @keyframes happyDance {
+      0% { transform: translateY(0) scale(1) rotate(-3deg); }
+      100% { transform: translateY(-12px) scale(1.05) rotate(3deg); }
+    }
+
+    /* Handwritten Caption underneath Character */
+    .character-caption {
+      font-family: var(--font-hand);
+      font-size: clamp(1.38rem, 4.8vw, 1.72rem);
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.2;
+      transform: rotate(-1deg);
+    }
+
+    /* ==========================================================================
+       INTERACTIVE BUTTONS (YES & DODGING NO)
+       ========================================================================== */
+    .buttons-arena {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      min-height: 76px;
+      position: relative;
+      width: 100%;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.28s ease,
+                  font-size 0.28s ease,
+                  padding 0.28s ease;
+    }
+
+    /* YES BUTTON */
+    .btn-yes {
+      background: linear-gradient(135deg, #43e97b 0%, #2ed573 55%, #1dd1a1 100%);
+      color: #ffffff;
+      font-size: clamp(1.05rem, 3.8vw, 1.22rem);
+      padding: 15px 28px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(46, 213, 115, 0.38), inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+      z-index: 25;
+      position: relative;
+    }
+
+    .btn-yes:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 14px 30px rgba(46, 213, 115, 0.52), 0 0 20px rgba(67, 233, 123, 0.5);
+    }
+
+    .btn-yes:active {
+      filter: brightness(0.96);
+    }
+
+    /* When YES button reaches full screen domination */
+    .btn-yes.dominate-screen {
+      position: fixed !important;
+      inset: 14px !important;
+      width: calc(100vw - 28px) !important;
+      height: calc(100dvh - 28px) !important;
+      border-radius: 36px !important;
+      font-size: clamp(2rem, 8vw, 4rem) !important;
+      z-index: 90 !important;
+      flex-direction: column;
+      animation: pulseDominate 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseDominate {
+      0% { transform: scale(0.985); }
+      100% { transform: scale(1.005); }
+    }
+
+    /* NO BUTTON */
+    .btn-no {
+      background: linear-gradient(135deg, #ff7675 0%, #ff4757 100%);
+      color: #ffffff;
+      font-size: clamp(0.98rem, 3.5vw, 1.12rem);
+      padding: 14px 24px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(255, 71, 87, 0.32), inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+      z-index: 30;
+    }
+
+    .btn-no:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-no.dodging {
+      position: fixed;
+      transition: left 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  top 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  transform 0.22s ease;
+    }
+
+    /* ==========================================================================
+       CELEBRATION & FINAL SURPRISE VIEW
+       ========================================================================== */
+    .hidden {
+      display: none !important;
+    }
+
+    .celebration-view {
+      animation: celebrateEntrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes celebrateEntrance {
+      0% { opacity: 0; transform: scale(0.86) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .celebrate-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 5.5vw, 2.25rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #ff477e, #9d4edd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      line-height: 1.18;
+    }
+
+    .celebrate-sub {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 3.6vw, 1.15rem);
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    /* Final Surprise Love/Meme Letter Box */
+    .surprise-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(255, 238, 246, 0.92));
+      border: 2.5px dashed var(--pink-vibrant);
+      border-radius: 24px;
+      padding: clamp(18px, 4vw, 24px);
+      margin-top: 8px;
+      box-shadow: 0 12px 28px rgba(255, 111, 165, 0.18);
+      position: relative;
+      animation: surpriseReveal 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.18s both;
+    }
+
+    @keyframes surpriseReveal {
+      0% { opacity: 0; transform: translateY(20px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .surprise-ribbon {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--pink-vibrant), var(--lavender-deep));
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 10px rgba(232, 62, 140, 0.25);
+    }
+
+    .surprise-text {
+      font-family: var(--font-body);
+      font-size: clamp(0.98rem, 3.5vw, 1.1rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .rizz-meter {
+      display: inline-block;
+      margin: 10px 0;
+      padding: 6px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fff0f6, #f3e8ff);
+      border: 1.5px solid var(--pink-soft);
+      font-family: var(--font-display);
+      font-size: clamp(1.02rem, 3.8vw, 1.18rem);
+      font-weight: 700;
+      color: var(--pink-deep);
+      animation: rizzPulse 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes rizzPulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.05); }
+    }
+
+    .btn-replay {
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid var(--lavender-soft);
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-replay:hover {
+      background: #ffffff;
+      color: var(--pink-deep);
+      border-color: var(--pink-vibrant);
+      transform: translateY(-2px);
+    }
+
+    /* Responsive tweaks for smaller screens */
+    @media (max-width: 400px) {
+      .glass-card {
+        border-radius: 28px;
+        padding: 22px 16px;
+      }
+      .buttons-arena {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Floating Hearts & Twinkling Stars Layer -->
+  <div id="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Celebration Confetti & Hearts Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Top-Right Music Control -->
+  <div class="top-bar">
+    <button id="bgm-toggle" class="bgm-btn" type="button" aria-label="Toggle Background Music">
+      <div class="music-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <span id="bgm-label">🎵 BGM: OFF</span>
+    </button>
+  </div>
+
+  <!-- Main Interactive Container -->
+  <main class="app-wrapper">
+    <section id="main-card" class="glass-card">
+
+      <!-- ====================================================================
+           QUESTION & INTERACTIVE PHASE
+           ==================================================================== -->
+      <div id="question-view">
+        <div class="skibidi-badge">✨ SKIBIDI VIBE CHECK ✨</div>
+
+        <h1 class="main-question">
+          <span class="highlight">SKIBIDI...</span><br />DID YOU MISS ME?
+        </h1>
+
+        <!-- Dynamic Speech Bubble (updates when NO is clicked) -->
+        <div class="speech-bubble-wrap">
+          <div id="speech-bubble" class="speech-bubble">
+            Be honest now... 👀💗
+          </div>
+        </div>
+
+        <!-- Cute Animated Skibidi Cat Character (Custom SVG) -->
+        <div id="character-stage" class="character-stage" title="Boop my nose! 🐾">
+          <div class="character-glow"></div>
+          <svg id="skibidi-cat" class="skibidi-svg" data-mood="smug" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Soft Pastel Gradients -->
+              <linearGradient id="throneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="60%" stop-color="#f5efff" />
+                <stop offset="100%" stop-color="#e3d5ff" />
+              </linearGradient>
+              <linearGradient id="rimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffd6e8" />
+                <stop offset="100%" stop-color="#ffadd2" />
+              </linearGradient>
+              <linearGradient id="catFur" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fffdf9" />
+                <stop offset="100%" stop-color="#ffeef5" />
+              </linearGradient>
+              <linearGradient id="earInner" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ff9ec7" />
+                <stop offset="100%" stop-color="#ff75b5" />
+              </linearGradient>
+            </defs>
+
+            <!-- Little Floating Sparkles around Character -->
+            <g fill="#ff85b3" opacity="0.85">
+              <path d="M32 58 L35 65 L42 68 L35 71 L32 78 L29 71 L22 68 L29 65 Z" />
+              <path d="M188 48 L190 53 L195 55 L190 57 L188 62 L186 57 L181 55 L186 53 Z" />
+              <circle cx="192" cy="112" r="3.5" fill="#7cc6fe" />
+              <circle cx="28" cy="122" r="3" fill="#c792ea" />
+            </g>
+
+            <!-- Cute Mini Pastel Skibidi Porcelain Base (Back Tank) -->
+            <rect x="64" y="96" width="92" height="44" rx="14" fill="url(#throneGrad)" stroke="#d9c6ff" stroke-width="3" />
+            <rect x="60" y="90" width="100" height="12" rx="6" fill="url(#rimGrad)" stroke="#ffffff" stroke-width="2" />
+            <!-- Cute Heart Flush Handle -->
+            <circle cx="152" cy="108" r="5" fill="#ff75b5" />
+
+            <!-- Chubby Cat Head & Ears Popping Out -->
+            <g class="cat-head-group">
+              <!-- Left Ear -->
+              <g class="ear-left">
+                <path d="M66 78 L58 36 C57 31 63 28 67 31 L94 54 Z" fill="url(#catFur)" stroke="#e6cfe8" stroke-width="3" stroke-linejoin="round" />
+                <path d="M69 70 L64 43 L86 57 Z" fill="url(#earInner)" />
+              </g>
+
+              <!-- Right Ear -->
+              <g class="ear-right">
+                <path d="M154 78 L162 36 C163 31 157 28 153 31 L126 54 Z" fill="url(#catFur)" stroke="#e6cfe8" stroke-width="3" stroke-linejoin="round" />
+                <path d="M151 70 L156 43 L134 57 Z" fill="url(#earInner)" />
+              </g>
+
+              <!-- Chubby Cat Face -->
+              <ellipse cx="110" cy="92" rx="48" ry="40" fill="url(#catFur)" stroke="#e6cfe8" stroke-width="3" />
+
+              <!-- Cute Forehead Tabby Stripes -->
+              <path d="M103 54 L103 63 M110 53 L110 65 M117 54 L117 63" stroke="#ffadd2" stroke-width="3" stroke-linecap="round" />
+
+              <!-- Rosy Blushing Cheeks -->
+              <ellipse cx="78" cy="100" rx="9" ry="5.5" fill="#ff9ec7" opacity="0.65" />
+              <ellipse cx="142" cy="100" rx="9" ry="5.5" fill="#ff9ec7" opacity="0.65" />
+
+              <!-- Cat Whiskers -->
+              <g stroke="#cbb4d4" stroke-width="2.2" stroke-linecap="round">
+                <line x1="54" y1="92" x2="67" y2="95" />
+                <line x1="53" y1="101" x2="66" y2="101" />
+                <line x1="166" y1="92" x2="153" y2="95" />
+                <line x1="167" y1="101" x2="154" y2="101" />
+              </g>
+
+              <!-- Cute Pink Button Nose -->
+              <path d="M106 96 Q110 93 114 96 Q110 101 106 96 Z" fill="#ff6fa5" />
+
+              <!-- EXPRESSION 1: SMUG / PLAYFUL (Default) -->
+              <g class="expr expr-smug">
+                <!-- Smug Half-Lidded Sparkling Eyes -->
+                <circle cx="88" cy="86" r="7.5" fill="#4a3556" />
+                <circle cx="85.5" cy="83.5" r="2.6" fill="#ffffff" />
+                <path d="M78 82 Q88 85 98 81" stroke="#ffeef5" stroke-width="4" fill="none" />
+                <path d="M79 81 Q88 84 97 80" stroke="#4a3556" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+                <circle cx="132" cy="86" r="7.5" fill="#4a3556" />
+                <circle cx="129.5" cy="83.5" r="2.6" fill="#ffffff" />
+                <path d="M122 81 Q132 85 142 82" stroke="#ffeef5" stroke-width="4" fill="none" />
+                <path d="M123 80 Q132 84 141 81" stroke="#4a3556" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+                <!-- Cute Cat Smirk ':3' -->
+                <path d="M101 103 Q105.5 107 110 102 Q114.5 107 119 103" stroke="#4a3556" stroke-width="2.5" stroke-linecap="round" fill="none" />
+              </g>
+
+              <!-- EXPRESSION 2: SHOCKED (When NO is clicked 1-2 times) -->
+              <g class="expr expr-shocked">
+                <!-- Wide Shook Eyes -->
+                <circle cx="88" cy="86" r="9" fill="#ffffff" stroke="#4a3556" stroke-width="2.5" />
+                <circle cx="88" cy="86" r="4" fill="#4a3556" />
+                <circle cx="132" cy="86" r="9" fill="#ffffff" stroke="#4a3556" stroke-width="2.5" />
+                <circle cx="132" cy="86" r="4" fill="#4a3556" />
+                <!-- Little 'O' Shocked Mouth -->
+                <ellipse cx="110" cy="105" rx="5" ry="6" fill="#ff758f" stroke="#4a3556" stroke-width="2" />
+                <!-- Sweat Drop -->
+                <path d="M152 72 Q156 80 152 84 Q148 80 152 72 Z" fill="#7cc6fe" />
+              </g>
+
+              <!-- EXPRESSION 3: PLEADING / TEARY PUPPY EYES (When NO is clicked 3+ times) -->
+              <g class="expr expr-pleading">
+                <!-- Big Watery Eyes -->
+                <circle cx="88" cy="86" r="9.5" fill="#4a3556" />
+                <circle cx="85" cy="83" r="3.5" fill="#ffffff" />
+                <circle cx="91" cy="89" r="1.8" fill="#ffffff" />
+                <!-- Tears -->
+                <path d="M78 93 Q75 101 79 104 Q82 101 78 93 Z" fill="#7cc6fe" />
+
+                <circle cx="132" cy="86" r="9.5" fill="#4a3556" />
+                <circle cx="129" cy="83" r="3.5" fill="#ffffff" />
+                <circle cx="135" cy="89" r="1.8" fill="#ffffff" />
+                <path d="M142 93 Q145 101 141 104 Q138 101 142 93 Z" fill="#7cc6fe" />
+
+                <!-- Sad/Pleading Eyebrows -->
+                <path d="M79 74 L94 78" stroke="#4a3556" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M141 74 L126 78" stroke="#4a3556" stroke-width="2.5" stroke-linecap="round" />
+
+                <!-- Wobbly Pout Mouth -->
+                <path d="M102 106 Q110 101 118 106" stroke="#4a3556" stroke-width="2.5" stroke-linecap="round" fill="none" />
+              </g>
+
+              <!-- EXPRESSION 4: CELEBRATE / HEART EYES (When YES is clicked!) -->
+              <g class="expr expr-celebrate">
+                <!-- Heart Eyes -->
+                <path d="M88 92 C88 92 78 85 78 79 C78 75 83 74 88 79 C93 74 98 75 98 79 C98 85 88 92 88 92 Z" fill="#ff477e" />
+                <path d="M132 92 C132 92 122 85 122 79 C122 75 127 74 132 79 C137 74 142 75 142 79 C142 85 132 92 132 92 Z" fill="#ff477e" />
+                <!-- Super Happy Open Laughing Mouth -->
+                <path d="M100 102 Q110 116 120 102 Z" fill="#ff6fa5" stroke="#4a3556" stroke-width="2.2" stroke-linejoin="round" />
+              </g>
+            </g>
+
+            <!-- Front Bowl & Rim of the Cute Mini Skibidi Throne -->
+            <path d="M62 126 C62 164 82 184 110 184 C138 184 158 164 158 126 Z" fill="url(#throneGrad)" stroke="#d9c6ff" stroke-width="3" />
+            <!-- Pastel Pink Seat Rim -->
+            <rect x="54" y="118" width="112" height="15" rx="7.5" fill="url(#rimGrad)" stroke="#ffffff" stroke-width="2.5" />
+            <!-- Pedestal Base -->
+            <path d="M82 182 L76 202 C76 206 144 206 144 202 L138 182 Z" fill="url(#throneGrad)" stroke="#d9c6ff" stroke-width="3" />
+            <!-- Cute Heart Emblem on the Front -->
+            <path d="M110 162 C110 162 98 153 98 146 C98 142 103 140 110 146 C117 140 122 142 122 146 C122 153 110 162 110 162 Z" fill="#ff85b3" />
+
+            <!-- Cute Little Cat Paws Resting on the Rim -->
+            <ellipse cx="82" cy="124" rx="11" ry="7" fill="#ffffff" stroke="#e6cfe8" stroke-width="2.5" />
+            <ellipse cx="138" cy="124" rx="11" ry="7" fill="#ffffff" stroke="#e6cfe8" stroke-width="2.5" />
+          </svg>
+        </div>
+
+        <!-- Caption directly underneath Character -->
+        <p class="character-caption">Be honest... I know you did. 😏</p>
+
+        <!-- Interactive YES / NO Buttons Arena -->
+        <div id="buttons-arena" class="buttons-arena">
+          <button id="yes-btn" class="btn btn-yes" type="button">
+            💚 YES, I MISSED YOU!
+          </button>
+          <button id="no-btn" class="btn btn-no" type="button">
+            ❤️ NOPE!
+          </button>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           CELEBRATION & FINAL SURPRISE PHASE (Hidden until YES is clicked)
+           ==================================================================== -->
+      <div id="celebration-view" class="celebration-view hidden">
+        <div class="skibidi-badge">🎉 MISSION ACCOMPLISHED 🎉</div>
+
+        <h2 class="celebrate-title">
+          SKIBIDI YESSS! I KNEW IT! 😭❤️
+        </h2>
+
+        <!-- Reuse / Clone celebratory character display -->
+        <div class="character-stage" style="width: 155px; height: 155px; margin: 2px auto 6px;">
+          <div class="character-glow"></div>
+          <svg class="skibidi-svg" data-mood="celebrate" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            <rect x="64" y="96" width="92" height="44" rx="14" fill="url(#throneGrad)" stroke="#d9c6ff" stroke-width="3" />
+            <rect x="60" y="90" width="100" height="12" rx="6" fill="url(#rimGrad)" stroke="#ffffff" stroke-width="2" />
+            <g class="cat-head-group">
+              <path d="M66 78 L58 36 C57 31 63 28 67 31 L94 54 Z" fill="url(#catFur)" stroke="#e6cfe8" stroke-width="3" />
+              <path d="M69 70 L64 43 L86 57 Z" fill="url(#earInner)" />
+              <path d="M154 78 L162 36 C163 31 157 28 153 31 L126 54 Z" fill="url(#catFur)" stroke="#e6cfe8" stroke-width="3" />
+              <path d="M151 70 L156 43 L134 57 Z" fill="url(#earInner)" />
+              <ellipse cx="110" cy="92" rx="48" ry="40" fill="url(#catFur)" stroke="#e6cfe8" stroke-width="3" />
+              <ellipse cx="78" cy="100" rx="9" ry="5.5" fill="#ff9ec7" opacity="0.75" />
+              <ellipse cx="142" cy="100" rx="9" ry="5.5" fill="#ff9ec7" opacity="0.75" />
+              <!-- Heart Eyes -->
+              <path d="M88 92 C88 92 78 85 78 79 C78 75 83 74 88 79 C93 74 98 75 98 79 C98 85 88 92 88 92 Z" fill="#ff477e" />
+              <path d="M132 92 C132 92 122 85 122 79 C122 75 127 74 132 79 C137 74 142 75 142 79 C142 85 132 92 132 92 Z" fill="#ff477e" />
+              <path d="M100 102 Q110 116 120 102 Z" fill="#ff6fa5" stroke="#4a3556" stroke-width="2.2" />
+            </g>
+            <path d="M62 126 C62 164 82 184 110 184 C138 184 158 164 158 126 Z" fill="url(#throneGrad)" stroke="#d9c6ff" stroke-width="3" />
+            <rect x="54" y="118" width="112" height="15" rx="7.5" fill="url(#rimGrad)" stroke="#ffffff" stroke-width="2.5" />
+            <path d="M82 182 L76 202 C76 206 144 206 144 202 L138 182 Z" fill="url(#throneGrad)" stroke="#d9c6ff" stroke-width="3" />
+            <path d="M110 162 C110 162 98 153 98 146 C98 142 103 140 110 146 C117 140 122 142 122 146 C122 153 110 162 110 162 Z" fill="#ff477e" />
+            <ellipse cx="82" cy="124" rx="11" ry="7" fill="#ffffff" stroke="#e6cfe8" stroke-width="2.5" />
+            <ellipse cx="138" cy="124" rx="11" ry="7" fill="#ffffff" stroke="#e6cfe8" stroke-width="2.5" />
+          </svg>
+        </div>
+
+        <p class="celebrate-sub">
+          Your mission today is to smile because someone misses you too! 🫶
+        </p>
+
+        <!-- Final Surprise Hidden Message Box -->
+        <div class="surprise-card">
+          <div class="surprise-ribbon">💌 Secret Message Unlocked</div>
+          <p class="surprise-text">SEE?! I KNEW YOU MISSED ME! HAHAHA! 😭❤️</p>
+          <div class="rizz-meter">🔥 SKIBIDI RIZZ LEVEL: 1000% 🔥</div>
+          <p class="surprise-text">Anyway, just wanted to remind you that you're appreciated. Don't forget to smile today! 🫶</p>
+        </div>
+
+        <button id="replay-btn" class="btn-replay" type="button">
+          ↻ Replay & Tease NO Again
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    /**
+     * ==========================================================================
+     * SKIBIDI... DID YOU MISS ME? - INTERACTIVE LOGIC & SOUND ENGINE
+     * ==========================================================================
+     */
+    (function () {
+      // DOM Elements
+      const mainCard = document.getElementById('main-card');
+      const questionView = document.getElementById('question-view');
+      const celebrationView = document.getElementById('celebration-view');
+      const speechBubble = document.getElementById('speech-bubble');
+      const skibidiCat = document.getElementById('skibidi-cat');
+      const characterStage = document.getElementById('character-stage');
+      const yesBtn = document.getElementById('yes-btn');
+      const noBtn = document.getElementById('no-btn');
+      const replayBtn = document.getElementById('replay-btn');
+      const bgmToggle = document.getElementById('bgm-toggle');
+      const bgmLabel = document.getElementById('bgm-label');
+      const ambientBg = document.getElementById('ambient-bg');
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+
+      // Funny Messages Sequence for NO Clicks
+      const noMessages = [
+        "Are you sure? 🤨",
+        "Think again, skibidi! 😭",
+        "Don't lie to me HAHAHA!",
+        "Your finger says NO, but your heart says YES! 💀",
+        "SKIBIDI DETECTED! YOU MISS ME! 😂",
+        "JUST PRESS YES ALREADY! ❤️"
+      ];
+
+      // State Variables
+      let noClickCount = 0;
+      let yesScale = 1;
+      let confettiParticles = [];
+      let confettiAnimationId = null;
+
+      // ========================================================================
+      // 1. WEB AUDIO API: PLAYFUL MUSIC-BOX BGM & CUTE SFX (ZERO EXTERNAL FILES)
+      // ========================================================================
+      let audioCtx = null;
+      let isBgmPlaying = false;
+      let bgmInterval = null;
+      let noteIndex = 0;
+
+      // Cute upbeat chiptune/music-box melody frequencies (C Major / F Major playful loop)
+      const melodyNotes = [
+        523.25, 659.25, 783.99, 1046.50, // C5 E5 G5 C6
+        880.00, 783.99, 659.25, 587.33,  // A5 G5 E5 D5
+        698.46, 880.00, 1046.50, 880.00, // F5 A5 C6 A5
+        783.99, 659.25, 587.33, 493.88   // G5 E5 D5 B4
+      ];
+
+      function initAudio() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function playTone(freq, duration = 0.18, type = 'sine', volume = 0.08, slideTo = null) {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) {
+          osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+        }
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function toggleBgm() {
+        initAudio();
+        if (isBgmPlaying) {
+          clearInterval(bgmInterval);
+          bgmInterval = null;
+          isBgmPlaying = false;
+          bgmToggle.classList.remove('playing');
+          bgmLabel.textContent = '🎵 BGM: OFF';
+        } else {
+          isBgmPlaying = true;
+          bgmToggle.classList.add('playing');
+          bgmLabel.textContent = '🎶 BGM: ON';
+          noteIndex = 0;
+
+          // Immediate first note
+          playTone(melodyNotes[noteIndex % melodyNotes.length], 0.24, 'triangle', 0.06);
+          noteIndex++;
+
+          bgmInterval = setInterval(() => {
+            if (!isBgmPlaying) return;
+            const freq = melodyNotes[noteIndex % melodyNotes.length];
+            playTone(freq, 0.24, 'triangle', 0.055);
+            // Soft bass accompaniment every 4 beats
+            if (noteIndex % 4 === 0) {
+              playTone(freq / 2, 0.35, 'sine', 0.045);
+            }
+            noteIndex++;
+          }, 270);
+        }
+      }
+
+      function playBoingSfx() {
+        if (!audioCtx) return;
+        playTone(320, 0.22, 'sine', 0.1, 160);
+      }
+
+      function playPopSfx() {
+        if (!audioCtx) return;
+        playTone(520, 0.12, 'sine', 0.09, 780);
+      }
+
+      function playCelebrationFanfare() {
+        if (!audioCtx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+        notes.forEach((freq, idx) => {
+          setTimeout(() => {
+            playTone(freq, 0.35, 'triangle', 0.11);
+          }, idx * 95);
+        });
+      }
+
+      bgmToggle.addEventListener('click', toggleBgm);
+
+      // Cute easter egg: tapping the cat character boops its nose!
+      characterStage.addEventListener('click', () => {
+        if (audioCtx) playPopSfx();
+        skibidiCat.style.transform = 'scale(1.12)';
+        setTimeout(() => {
+          skibidiCat.style.transform = '';
+        }, 180);
+      });
+
+      // ========================================================================
+      // 2. AMBIENT BACKGROUND: FLOATING HEARTS & TWINKLING STARS
+      // ========================================================================
+      const floatingSymbols = ['💗', '💖', '✨', '💕', '🌸', '💜', '⭐', '🫶'];
+
+      function spawnFloatingSymbol() {
+        const el = document.createElement('div');
+        el.className = 'floating-item';
+        el.textContent = floatingSymbols[Math.floor(Math.random() * floatingSymbols.length)];
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.fontSize = `${Math.floor(Math.random() * 16) + 16}px`;
+        const duration = Math.random() * 6 + 7; // 7s to 13s
+        el.style.animationDuration = `${duration}s`;
+
+        ambientBg.appendChild(el);
+        setTimeout(() => {
+          if (el.parentNode) el.remove();
+        }, duration * 1000);
+      }
+
+      function initAmbientStars() {
+        for (let i = 0; i < 24; i++) {
+          const star = document.createElement('div');
+          star.className = 'twinkle-star';
+          star.style.left = `${Math.random() * 100}%`;
+          star.style.top = `${Math.random() * 100}%`;
+          star.style.animationDelay = `${Math.random() * 3}s`;
+          ambientBg.appendChild(star);
+        }
+        // Spawn initial hearts right away
+        for (let i = 0; i < 7; i++) {
+          setTimeout(spawnFloatingSymbol, i * 350);
+        }
+        setInterval(spawnFloatingSymbol, 950);
+      }
+
+      // ========================================================================
+      // 3. NO BUTTON INTERACTION: DODGE, SHAKE, MESSAGE CYCLE & GROWING YES
+      // ========================================================================
+      function moveNoButtonSafely() {
+        const viewportW = window.innerWidth;
+        const viewportH = window.innerHeight;
+        const btnRect = noBtn.getBoundingClientRect();
+        const btnW = btnRect.width || 130;
+        const btnH = btnRect.height || 50;
+
+        // Safe padding from screen edges so it never clips off mobile/desktop screens
+        const margin = 18;
+        const topSafeMargin = 72; // Avoid overlapping the top-right BGM pill
+
+        const maxX = Math.max(margin, viewportW - btnW - margin);
+        const maxY = Math.max(topSafeMargin, viewportH - btnH - margin);
+
+        let randomX = Math.floor(Math.random() * (maxX - margin + 1)) + margin;
+        let randomY = Math.floor(Math.random() * (maxY - topSafeMargin + 1)) + topSafeMargin;
+
+        noBtn.classList.add('dodging');
+        noBtn.style.left = `${randomX}px`;
+        noBtn.style.top = `${randomY}px`;
+      }
+
+      function handleNoInteraction(e) {
+        if (e) e.preventDefault();
+        if (audioCtx) playBoingSfx();
+
+        noClickCount++;
+
+        // 1. Update Funny Message in Speech Bubble
+        const msgIndex = (noClickCount - 1) % noMessages.length;
+        speechBubble.textContent = noMessages[msgIndex];
+        speechBubble.classList.remove('pop');
+        void speechBubble.offsetWidth; // trigger reflow for animation restart
+        speechBubble.classList.add('pop');
+
+        // 2. Trigger Card Shake Animation
+        mainCard.classList.remove('shake');
+        void mainCard.offsetWidth;
+        mainCard.classList.add('shake');
+
+        // 3. Update Skibidi Cat Facial Expression
+        if (noClickCount <= 2) {
+          skibidiCat.setAttribute('data-mood', 'shocked');
+        } else {
+          skibidiCat.setAttribute('data-mood', 'pleading');
+        }
+
+        // 4. Grow the YES Button Smoothly
+        yesScale += 0.28;
+        const newFontSize = Math.min(3.2, 1.12 + noClickCount * 0.22);
+        const newPadY = Math.min(54, 15 + noClickCount * 5);
+        const newPadX = Math.min(90, 28 + noClickCount * 9);
+
+        yesBtn.style.fontSize = `${newFontSize}rem`;
+        yesBtn.style.padding = `${newPadY}px ${newPadX}px`;
+
+        // After 7 NO clicks, YES button dominates the entire screen!
+        if (noClickCount >= 7) {
+          yesBtn.classList.add('dominate-screen');
+          yesBtn.innerHTML = '💚 YES, I MISSED YOU! 💚<span style="font-size: 0.42em; opacity: 0.95; margin-top: 8px;">( Resistance is futile, skibidi 😭❤️ )</span>';
+          noBtn.classList.add('hidden');
+        } else {
+          // 5. Move NO button to a playful random spot within safe viewport bounds
+          moveNoButtonSafely();
+        }
+      }
+
+      noBtn.addEventListener('click', handleNoInteraction);
+
+      // Re-clamp NO button if window resizes while dodging
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        if (noBtn.classList.contains('dodging') && !noBtn.classList.contains('hidden')) {
+          moveNoButtonSafely();
+        }
+      });
+
+      // ========================================================================
+      // 4. YES BUTTON CELEBRATION & CONFETTI / HEARTS / STARS ENGINE
+      // ========================================================================
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function launchCelebrationConfetti() {
+        resizeCanvas();
+        confettiParticles = [];
+        const colors = ['#ff6fa5', '#ff477e', '#7cc6fe', '#c792ea', '#2ed573', '#ffd166', '#ffffff'];
+        const shapes = ['heart', 'star', 'confetti'];
+
+        for (let i = 0; i < 140; i++) {
+          confettiParticles.push({
+            x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+            y: canvas.height / 2 + (Math.random() - 0.5) * 80,
+            vx: (Math.random() - 0.5) * 16,
+            vy: (Math.random() - 0.85) * 16 - 4,
+            size: Math.random() * 9 + 6,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            shape: shapes[Math.floor(Math.random() * shapes.length)],
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.2,
+            gravity: 0.28,
+            alpha: 1
+          });
+        }
+
+        if (confettiAnimationId) cancelAnimationFrame(confettiAnimationId);
+        animateConfetti();
+      }
+
+      function drawHeart(ctx, x, y, size) {
+        ctx.beginPath();
+        const topCurveHeight = size * 0.3;
+        ctx.moveTo(x, y + topCurveHeight);
+        ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+        ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.2, x, y + size);
+        ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.2, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+        ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawStar(ctx, x, y, r) {
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          ctx.lineTo(
+            x + r * Math.cos((18 + i * 72) * Math.PI / 180),
+            y - r * Math.sin((18 + i * 72) * Math.PI / 180)
+          );
+          ctx.lineTo(
+            x + (r / 2.2) * Math.cos((54 + i * 72) * Math.PI / 180),
+            y - (r / 2.2) * Math.sin((54 + i * 72) * Math.PI / 180)
+          );
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let activeCount = 0;
+
+        confettiParticles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= 0.99;
+          p.rotation += p.vRot;
+
+          if (p.y > canvas.height + 30) {
+            p.alpha -= 0.04;
+          }
+
+          if (p.alpha > 0) {
+            activeCount++;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            ctx.fillStyle = p.color;
+
+            if (p.shape === 'heart') {
+              drawHeart(ctx, 0, -p.size / 2, p.size * 1.2);
+            } else if (p.shape === 'star') {
+              drawStar(ctx, 0, 0, p.size * 0.75);
+            } else {
+              ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+            }
+            ctx.restore();
+          }
+        });
+
+        if (activeCount > 0) {
+          confettiAnimationId = requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      function handleYesClick() {
+        if (audioCtx) {
+          playCelebrationFanfare();
+        }
+
+        // Clean up any screen-dominating or dodging button states
+        yesBtn.classList.remove('dominate-screen');
+        noBtn.classList.add('hidden');
+        questionView.classList.add('hidden');
+
+        // Reveal Celebration & Final Surprise View
+        celebrationView.classList.remove('hidden');
+
+        // Launch rich confetti + hearts burst
+        launchCelebrationConfetti();
+
+        // Spawn extra floating hearts burst
+        for (let i = 0; i < 14; i++) {
+          setTimeout(spawnFloatingSymbol, i * 110);
+        }
+      }
+
+      yesBtn.addEventListener('click', handleYesClick);
+
+      // ========================================================================
+      // 5. REPLAY / RESET BUTTON
+      // ========================================================================
+      replayBtn.addEventListener('click', () => {
+        if (audioCtx) playPopSfx();
+
+        noClickCount = 0;
+        yesScale = 1;
+
+        // Reset YES Button
+        yesBtn.classList.remove('dominate-screen');
+        yesBtn.style.fontSize = '';
+        yesBtn.style.padding = '';
+        yesBtn.innerHTML = '💚 YES, I MISSED YOU!';
+
+        // Reset NO Button
+        noBtn.classList.remove('hidden', 'dodging');
+        noBtn.style.left = '';
+        noBtn.style.top = '';
+
+        // Reset Speech Bubble & Cat Mood
+        speechBubble.textContent = 'Be honest now... 👀💗';
+        skibidiCat.setAttribute('data-mood', 'smug');
+
+        // Switch Views
+        celebrationView.classList.add('hidden');
+        questionView.classList.remove('hidden');
+      });
+
+      // Initialize on Load
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        initAmbientStars();
+      });
+    })();
+  </script>
+</body>
+</html>
